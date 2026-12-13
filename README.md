@@ -1,16 +1,16 @@
 # Glass Skin
 
-The game's own windows in frosted glass, for WoW Forever.
+Frosted glass for the game's windows, in WoW Forever.
 
 ![Character sheet](gallery/marked/character-sheet.png)
 
-## What gets the glass
+## Supported
 
-- Character sheet, spellbook, map and quest log, quest and gossip windows
-- Vendor, trainer, mail, auction house and profession windows
-- Game menu, popups and other menus
-- Tooltips, chat panel and tabs
-- Dominos action bars and the menu buttons, if you use Dominos
+- **Your character:** character sheet, bags, spellbook, Action Book, professions and crafting
+- **Questing:** map, quest log, Place Story, quest window, NPC chat window
+- **At NPCs:** vendor, class trainer, profession trainer, mailbox, auction house
+- **Around the screen:** tooltips, chat panel and tabs, game menu
+- **With Dominos:** action bars, menu buttons, XP bar
 
 Item buttons glow in their quality colour. Pick an accent colour, or use your class colour.
 
