@@ -1,0 +1,12 @@
+## Interface: 16001
+## Title: Glass Skin
+## Notes: The game's own windows in frosted glass: character sheet, bags, tooltips, quest log and spellbook.
+## Version: 0.1.0
+## Author: everyday3d
+## IconTexture: Interface\AddOns\GlassSkin\media\icon
+## SavedVariables: GlassSkinDB
+
+Core.lua
+Deep.lua
+Skins.lua
+Options.lua
