@@ -552,7 +552,7 @@ do
     local REST = {
         npc = { "MerchantFrame", "ClassTrainerFrame", "BankFrame", "MailFrame", "OpenMailFrame", "AuctionHouseFrame", "AuctionFrame",
             "PetStableFrame", "StableFrame", "ItemTextFrame", "PetitionFrame", "GuildRegistrarFrame" },
-        social = { "FriendsFrame", "CommunitiesFrame", "GuildFrame", "PVEFrame", "LFGParentFrame", "TradeFrame", "InspectFrame", "RaidInfoFrame" },
+        social = { "SocialUIFrame", "FriendsFrame", "CommunitiesFrame", "GuildFrame", "PVEFrame", "LFGParentFrame", "TradeFrame", "InspectFrame", "RaidInfoFrame" },
         menus = { "GameMenuFrame", "SettingsPanel", "MacroFrame", "LootFrame", "AddonList", "HelpFrame",
             "StaticPopup1", "StaticPopup2", "StaticPopup3", "StaticPopup4" },
     }
@@ -663,7 +663,9 @@ do
                 local ok, w, h = pcall(r.GetSize, r)
                 w, h = ok and w or 0, ok and h or 0
                 -- big both ways, or a wide tall strip (the band behind the skill bar); icons and bars are smaller
-                if (w >= 100 and h >= 100) or (w >= 500 and h >= 50) then G.Gone(r) end
+                local art = r.GetAtlas and r:GetAtlas()
+                local friends = type(art) == "string" and art:lower():find("^friends%-frame")
+                if friends or (w >= 100 and h >= 100) or (w >= 500 and h >= 50) then G.Gone(r) end
             end
         end
         for _, ch in ipairs(f.GetChildren and { f:GetChildren() } or {}) do
@@ -674,7 +676,7 @@ do
             else Panels(ch, depth + 1) end
         end
     end
-    local WINDOWS = { ProfessionsFrame = "crafting", AuctionHouseFrame = "npc" }
+    local WINDOWS = { ProfessionsFrame = "crafting", AuctionHouseFrame = "npc", SocialUIFrame = "social" }
     local tick, acc = CreateFrame("Frame"), 0
     tick:SetScript("OnUpdate", function(_, dt)
         acc = acc + dt
