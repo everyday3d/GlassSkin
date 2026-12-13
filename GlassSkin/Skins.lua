@@ -691,3 +691,47 @@ do
         end
     end)
 end
+
+--------------------------------------------------------------------------------
+-- Words written in black or dark brown for parchment (quest names, often by a colour code inside the text itself; letters and
+-- books) are made light while their window is open. Lists reuse their lines, hence again and again.
+--------------------------------------------------------------------------------
+do
+    -- the windows that had parchment behind their words, and the on/off box each belongs to
+    local PAPER = { GossipFrame = "quests", QuestFrame = "quests", QuestMapFrame = "quests", QuestLogFrame = "quests",
+        MailFrame = "npc", OpenMailFrame = "npc", ItemTextFrame = "npc", PetitionFrame = "npc", GuildRegistrarFrame = "npc",
+        ClassTrainerFrame = "npc", MerchantFrame = "npc" }
+    local function Lighten(f, depth)
+        if depth > 9 then return end
+        -- letters and books are rich text, coloured per kind of paragraph
+        if f.GetObjectType and f:GetObjectType() == "SimpleHTML" and f.SetTextColor then
+            for _, kind in ipairs({ "P", "H1", "H2", "H3" }) do pcall(f.SetTextColor, f, kind, 0.93, 0.95, 0.98) end
+        end
+        for _, r in ipairs(f.GetRegions and { f:GetRegions() } or {}) do
+            if r.GetObjectType and r:GetObjectType() == "FontString" and r.GetText then
+                local text = r:GetText()
+                if type(text) == "string" and text:find("|cff000000", 1, true) then
+                    r:SetText((text:gsub("|cff000000", "|cffedf2ff")))
+                end
+                if r.GetTextColor then
+                    local red, green, blue = r:GetTextColor()
+                    if red and red + green + blue < 0.7 then r:SetTextColor(0.93, 0.95, 0.98) end
+                end
+            end
+        end
+        for _, ch in ipairs(f.GetChildren and { f:GetChildren() } or {}) do Lighten(ch, depth + 1) end
+    end
+    local tick, acc = CreateFrame("Frame"), 0
+    tick:SetScript("OnUpdate", function(_, dt)
+        acc = acc + dt
+        if acc < 0.1 then return end
+        acc = 0
+        for name, key in pairs(PAPER) do
+            local f = _G[name]
+            if f and f.IsShown and f:IsShown() and G.On(key) then
+                local ok, err = pcall(Lighten, f, 0)
+                if not ok then G.problems[key] = tostring(err) end
+            end
+        end
+    end)
+end

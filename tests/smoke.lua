@@ -125,6 +125,20 @@ test("loads, and every window is skinned at login with nothing going wrong", fun
         assert(G.done[w.key], w.key .. " not done: " .. tostring(G.problems[w.key]))
     end
 end)
+test("black quest names in the NPC window are made light", function()
+    local line = Region(nil, "FontString")
+    local text = "|cff000000The Sunken Temple|r"
+    line.GetText = function() return text end
+    line.SetText = function(_, v) text = v end
+    line.GetTextColor = function() return 0, 0, 0 end
+    GossipFrame.GetChildren = function() local c = Frame("Button"); c.GetRegions = function() return line end; return c end
+    for _, o in ipairs(made) do
+        if o.scripts and o.scripts.OnUpdate then o.scripts.OnUpdate(o, 1.5) end
+    end
+    GossipFrame.GetChildren = nil
+    assert(text == "|cffedf2ffThe Sunken Temple|r", text)
+    assert(line.colour and line.colour[1] > 0.9, "dark colour lifted")
+end)
 test("the other windows are dressed once they are shown", function()
     for _, o in ipairs(made) do
         if o.scripts and o.scripts.OnUpdate then o.scripts.OnUpdate(o, 1.5) end
