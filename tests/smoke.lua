@@ -270,5 +270,44 @@ test("another addon's copy of the game's parchment (a file of the same name) is 
     assert(pic.alpha == 1, "picture kept")
 end)
 
+test("words the game hides from addons do not leave the rest of a window dark", function()
+    local function Line(text, r, g, b)
+        local line = Region(nil, "FontString")
+        line.GetText = function() return text end
+        line.SetText = function(_, v) text = v end
+        line.GetTextColor = function() return r, g, b end
+        return line, function() return text end
+    end
+    local hidden = Line("SECRET", 0, 0, 0)
+    local after, say = Line("|cff000000Turn in|r |cff3f2a14brown|r |cffffd100gold|r", 0, 0, 0)
+    local realFind, realGsub = string.find, string.gsub
+    string.gsub = function(s, ...) if s == "SECRET" then error("secret string value") end return realGsub(s, ...) end
+    QuestFrame.GetRegions = function() return hidden, after end
+    for _, o in ipairs(made) do if o.scripts and o.scripts.OnUpdate then o.scripts.OnUpdate(o, 1.5) end end
+    string.gsub, QuestFrame.GetRegions = realGsub, nil
+    assert(after.colour and after.colour[1] > 0.9, "the next line is lifted")
+    assert(hidden.colour and hidden.colour[1] > 0.7, "a hidden line still gets a light colour")
+    assert(say() == "|cffedf2ffTurn in|r |cffedf2ffbrown|r |cffffd100gold|r", say())
+end)
+
+test("a quest ready to hand in is green in the quest log, gray or not", function()
+    local function Line(quest, text)
+        local b = Frame("Button"); b.questID = quest
+        b.Text = Region(nil, "FontString"); b.Text.colour = { 0.5, 0.5, 0.5 }
+        b.Text.GetText = function() return text end
+        b.Text.SetText = function(_, v) text = v end
+        return b, function() return text end
+    end
+    local done, say = Line(7, "|cff808080[12] Done one|r")
+    local open = Line(8, "Open one")
+    local map = Frame("Frame", "QuestMapFrame")
+    map.GetChildren = function() return done, open end
+    C_QuestLog = { IsComplete = function(q) return q == 7 end }
+    for _, o in ipairs(made) do if o.scripts and o.scripts.OnUpdate then o.scripts.OnUpdate(o, 1.5) end end
+    assert(done.Text.colour[2] == 1 and done.Text.colour[1] < 0.5, "green")
+    assert(say() == "[12] Done one", say())
+    assert(open.Text.colour[1] == 0.5, "not ready: left alone")
+    _G.QuestMapFrame = nil
+end)
 print(passed .. " passed, " .. failed .. " failed")
 if failed > 0 then os.exit(1) end

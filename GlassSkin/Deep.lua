@@ -183,6 +183,7 @@ end
 
 -- keep a window dressed while it is open
 local windows = {}
+G.dressed = windows          -- every window in glass, for the text pass in Skins.lua
 function G.Window(f, key, extra)
     if not f or f.glassWindow then return end
     f.glassWindow = key

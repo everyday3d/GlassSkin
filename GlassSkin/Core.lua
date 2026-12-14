@@ -498,8 +498,8 @@ function G.Dump(key, root)
                     local layer = r.GetDrawLayer and r:GetDrawLayer()
                     Line(depth + 1, r, string.format(" [%s] %s", tostring(layer), atlas and ("atlas=" .. atlas) or ("file=" .. tostring(file))))
                 elseif t == "FontString" then
-                    local s = r.GetText and r:GetText()
-                    Line(depth + 1, r, " text=" .. tostring(s and s:sub(1, 24)))
+                    local ok, s = pcall(function() return r:GetText():sub(1, 24) end)          -- some words are hidden from addons
+                    Line(depth + 1, r, " text=" .. (ok and tostring(s) or "(hidden)"))
                 end
             end
         end

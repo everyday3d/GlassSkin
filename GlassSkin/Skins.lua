@@ -7,7 +7,8 @@ local Named = G.Named
 
 local function Each(names, fn) for _, n in ipairs(names) do local f = _G[n]; if f then fn(f, n) end end end
 local function Hook(name, fn) if hooksecurefunc and _G[name] then pcall(hooksecurefunc, name, fn) end end
-local function OldStyle(f, key, l, t, r, b) G.Strip(f); G.Panel(f, G.Insets(key, l, t, r, b)) end
+local oldStyle = {}          -- windows of the older kind: they need the text pass too
+local function OldStyle(f, key, l, t, r, b) G.Strip(f); G.Panel(f, G.Insets(key, l, t, r, b)); oldStyle[#oldStyle + 1] = { f = f, key = key } end
 
 --------------------------------------------------------------------------------
 -- Character sheet
@@ -694,44 +695,117 @@ end
 
 --------------------------------------------------------------------------------
 -- Words written in black or dark brown for parchment (quest names, often by a colour code inside the text itself; letters and
--- books) are made light while their window is open. Lists reuse their lines, hence again and again.
+-- books) are made light while their window is open. Lists reuse their lines, hence again and again. Every window in glass
+-- gets this, and each line on its own: the game hides some words from addons, and reading those fails, which must not
+-- leave the rest of the window dark.
 --------------------------------------------------------------------------------
 do
-    -- the windows that had parchment behind their words, and the on/off box each belongs to
+    -- the windows that had parchment behind their words, and the on/off box each belongs to: looked over ten times a second
     local PAPER = { GossipFrame = "quests", QuestFrame = "quests", QuestMapFrame = "quests", QuestLogFrame = "quests",
         MailFrame = "npc", OpenMailFrame = "npc", ItemTextFrame = "npc", PetitionFrame = "npc", GuildRegistrarFrame = "npc",
         ClassTrainerFrame = "npc", MerchantFrame = "npc" }
+    local function Dark(red, green, blue) return 0.30 * red + 0.59 * green + 0.11 * blue < 0.38 end
+    local function Colour(r)
+        local red, green, blue = r:GetTextColor()
+        if red and Dark(red, green, blue) then r:SetTextColor(0.93, 0.95, 0.98) end
+    end
+    local function Codes(r)
+        local text = r:GetText()
+        if type(text) ~= "string" then return end
+        local new = text:gsub("|c[fF][fF](%x%x)(%x%x)(%x%x)", function(a, b, c)
+            if Dark(tonumber(a, 16) / 255, tonumber(b, 16) / 255, tonumber(c, 16) / 255) then return "|cffedf2ff" end
+        end)
+        if new ~= text then r:SetText(new) end
+    end
     local function Lighten(f, depth)
-        if depth > 9 then return end
+        if depth > 12 or f.glassSkip then return end
         -- letters and books are rich text, coloured per kind of paragraph
         if f.GetObjectType and f:GetObjectType() == "SimpleHTML" and f.SetTextColor then
             for _, kind in ipairs({ "P", "H1", "H2", "H3" }) do pcall(f.SetTextColor, f, kind, 0.93, 0.95, 0.98) end
         end
         for _, r in ipairs(f.GetRegions and { f:GetRegions() } or {}) do
-            if r.GetObjectType and r:GetObjectType() == "FontString" and r.GetText then
-                local text = r:GetText()
-                if type(text) == "string" and text:find("|cff000000", 1, true) then
-                    r:SetText((text:gsub("|cff000000", "|cffedf2ff")))
-                end
-                if r.GetTextColor then
-                    local red, green, blue = r:GetTextColor()
-                    if red and red + green + blue < 0.7 then r:SetTextColor(0.93, 0.95, 0.98) end
-                end
+            if not r.glassOwn and r.GetObjectType and r:GetObjectType() == "FontString" then
+                if r.GetTextColor then pcall(Colour, r) end
+                if r.GetText then pcall(Codes, r) end
             end
         end
-        for _, ch in ipairs(f.GetChildren and { f:GetChildren() } or {}) do Lighten(ch, depth + 1) end
+        for _, ch in ipairs(f.GetChildren and { f:GetChildren() } or {}) do pcall(Lighten, ch, depth + 1) end
+    end
+    local function Read(f, key)
+        if f and f.IsShown and f:IsShown() and G.On(key) then
+            local ok, err = pcall(Lighten, f, 0)
+            if not ok then G.problems[key] = tostring(err) end
+        end
+    end
+    local tick, acc, slow = CreateFrame("Frame"), 0, 0
+    tick:SetScript("OnUpdate", function(_, dt)
+        acc, slow = acc + dt, slow + dt
+        if acc < 0.1 then return end
+        acc = 0
+        for name, key in pairs(PAPER) do Read(_G[name], key) end
+        if slow < 0.5 then return end          -- every other window in glass: twice a second is plenty
+        slow = 0
+        for _, w in ipairs(G.dressed) do Read(w.f, w.f.glassWindow) end
+        for _, w in ipairs(oldStyle) do Read(w.f, w.key) end
+    end)
+end
+
+--------------------------------------------------------------------------------
+-- A quest ready to hand in has a green name in the quest log, gray ones too. This is on whether or not the log is in glass.
+-- The game paints the names by difficulty again (on every update, and when the mouse leaves one), hence again and again.
+--------------------------------------------------------------------------------
+do
+    local function Ready(quest)
+        if not quest or quest == 0 then return false end
+        for _, f in ipairs({ C_QuestLog and C_QuestLog.ReadyForTurnIn or false, C_QuestLog and C_QuestLog.IsComplete or false,
+                             IsQuestComplete or false }) do
+            if f then
+                local ok, yes = pcall(f, quest)
+                if ok and yes == true then return true end
+            end
+        end
+        return false
+    end
+    local function Green(button)
+        local fs = button.Text or (button.GetFontString and button:GetFontString())
+        if not (fs and fs.SetTextColor) then return end
+        fs:SetTextColor(0.25, 1, 0.25)
+        pcall(function()          -- a colour written into the words themselves would win over the green
+            local text = fs:GetText()
+            local plain = text:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")
+            if plain ~= text then fs:SetText(plain) end
+        end)
+    end
+    -- the newer log (beside the map): every line that stands for a quest knows its number
+    local function Walk(f, depth)
+        if depth > 8 then return end
+        if type(f.questID) == "number" and Ready(f.questID) then Green(f) end
+        for _, ch in ipairs(f.GetChildren and { f:GetChildren() } or {}) do pcall(Walk, ch, depth + 1) end
+    end
+    -- the older log: numbered lines, scrolled
+    local function OldLines()
+        local offset = (FauxScrollFrame_GetOffset and QuestLogListScrollFrame and FauxScrollFrame_GetOffset(QuestLogListScrollFrame)) or 0
+        for i = 1, 40 do
+            local button = _G["QuestLogTitle" .. i]
+            if not button then return end
+            local index, quest = i + offset, nil
+            if C_QuestLog and C_QuestLog.GetInfo then
+                local info = C_QuestLog.GetInfo(index)
+                if info and not info.isHeader then quest = info.questID end
+            elseif GetQuestLogTitle then
+                local _, _, _, header, _, _, _, id = GetQuestLogTitle(index)
+                if not header then quest = id end
+            end
+            if Ready(quest) then Green(button) end
+        end
     end
     local tick, acc = CreateFrame("Frame"), 0
     tick:SetScript("OnUpdate", function(_, dt)
         acc = acc + dt
         if acc < 0.1 then return end
         acc = 0
-        for name, key in pairs(PAPER) do
-            local f = _G[name]
-            if f and f.IsShown and f:IsShown() and G.On(key) then
-                local ok, err = pcall(Lighten, f, 0)
-                if not ok then G.problems[key] = tostring(err) end
-            end
-        end
+        local map, log = _G.QuestMapFrame, _G.QuestLogFrame
+        if map and map:IsShown() then pcall(Walk, map, 0) end
+        if log and log:IsShown() then pcall(Walk, log, 0); pcall(OldLines) end
     end)
 end

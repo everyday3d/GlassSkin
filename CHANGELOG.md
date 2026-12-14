@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.1
+
+### New
+
+- Quests ready to hand in have green names in the quest log, gray ones too. This works with the quest log skin on or off.
+
+### Fixed
+
+- Black text on gray when handing in some quests.
+
 ## 0.1.0
 
 ### New
