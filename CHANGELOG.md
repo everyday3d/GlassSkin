@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.3
+
+### Fixed
+- FIXED: a thin strip of brown parchment no longer stays on the side of opened letters and books.
+
 ## 0.1.2
 
 Fully restart the game after updating (this version adds a new file).

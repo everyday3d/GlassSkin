@@ -587,15 +587,16 @@ do
         end
     end
     -- big pictures behind the words (parchment, stone) go; menus and popups have none worth the risk
-    local function Paper(f, depth)
+    -- minW: how wide a picture has to be to go (a letter's parchment is cut into strips, and a thin one is left over at the side)
+    local function Paper(f, depth, minW)
         if depth > 8 then return end
         for _, r in ipairs(f.GetRegions and { f:GetRegions() } or {}) do
             if not r.glassOwn and r.GetObjectType and r:GetObjectType() == "Texture" and r.GetSize then
                 local ok, w, h = pcall(r.GetSize, r)
-                if ok and (w or 0) >= 150 and (h or 0) >= 150 then G.Gone(r) end
+                if ok and (w or 0) >= (minW or 150) and (h or 0) >= 150 then G.Gone(r) end
             end
         end
-        for _, ch in ipairs(f.GetChildren and { f:GetChildren() } or {}) do Paper(ch, depth + 1) end
+        for _, ch in ipairs(f.GetChildren and { f:GetChildren() } or {}) do Paper(ch, depth + 1, minW) end
     end
     G.PillButtons = function(f) Buttons(f, 0) end
     G.Pill = Pill
@@ -611,7 +612,7 @@ do
     end
     local function Extra(key, name)
         return function(f)
-            if key == "npc" then Paper(f, 0) end
+            if key == "npc" then Paper(f, 0, (name == "OpenMailFrame" or name == "ItemTextFrame") and 40 or nil) end
             if f.Header and f.Header.GetRegions then
                 for _, r in ipairs({ f.Header:GetRegions() }) do if r.GetObjectType and r:GetObjectType() == "Texture" then G.Quiet(r) end end
             end

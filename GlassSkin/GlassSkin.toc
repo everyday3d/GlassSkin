@@ -1,8 +1,8 @@
 ## Interface: 16001
 ## Title: Glass Skin
 ## Notes: The game's own windows in frosted glass: character sheet, bags, tooltips, quest log and spellbook.
-## Version: 0.1.2
-## X-Whats-New: 0.1.2 | After an update, what changed now shows here in chat.
+## Version: 0.1.3
+## X-Whats-New: 0.1.3 | No more leftover strip of parchment on opened letters.
 ## Author: everyday3d
 ## IconTexture: Interface\AddOns\GlassSkin\media\icon
 ## SavedVariables: GlassSkinDB, GlassSkinSeen
