@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.7
+
+### New
+- The zone name and clock above the minimap are on a glass plate, in place of the gold-edged box.
+
 ## 0.1.6
 
 ### New
