@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.6
+
+### New
+- The buffs and debuffs at the top of the screen are in glass. Debuffs keep their coloured edge.
+
+### Fixed
+- The game menu and other windows no longer show their old look for a moment before the glass goes on.
+
 ## 0.1.5
 
 ### New

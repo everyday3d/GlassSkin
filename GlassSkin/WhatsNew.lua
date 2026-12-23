@@ -1,6 +1,10 @@
 -- What's new, shown in the What's new window. Made from CHANGELOG.md by tools\make_whatsnew.ps1: do not edit by hand.
 local ADDON, ns = ...
 ns.NewsData = {
+    { version = "0.1.6", changes = {
+        "Your buffs and debuffs are in glass too. Debuffs keep their coloured edge.",
+        "The game menu and other windows open in glass straight away.",
+    } },
     { version = "0.1.5", changes = {
         "The minimap gets a thin ring in your accent colour in place of the bronze one, with its own box in the options.",
         "The Legacy window is in glass.",
