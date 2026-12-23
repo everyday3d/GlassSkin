@@ -1,6 +1,14 @@
 -- What's new, shown in the What's new window. Made from CHANGELOG.md by tools\make_whatsnew.ps1: do not edit by hand.
 local ADDON, ns = ...
 ns.NewsData = {
+    { version = "0.1.5", changes = {
+        "The minimap gets a thin ring in your accent colour in place of the bronze one, with its own box in the options.",
+        "The Legacy window is in glass.",
+        "Tabs have a solid dark body and bright words, so they can be read over the game world.",
+        "The leftover parchment in the mail windows is gone.",
+        "With Gabby installed, no empty panel is left on the screen where the chat typing box was.",
+        "No more tripping over text the game hides from addons while lightening the words in your windows.",
+    } },
     { version = "0.1.4", changes = {
         "Fully restart the game after updating (this version adds a new file).",
         "One What's new window for all of my addons. After an update it opens by itself and lists every addon you have installed, each with its logo. Open it any time with /glass new.",

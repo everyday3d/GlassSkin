@@ -1,8 +1,8 @@
 ## Interface: 16001
 ## Title: Glass Skin
 ## Notes: The game's own windows in frosted glass: character sheet, bags, tooltips, quest log and spellbook.
-## Version: 0.1.4
-## X-Whats-New: 0.1.4 | One What's new window for all of my addons: type /glass new. Restart the game.
+## Version: 0.1.5
+## X-Whats-New: 0.1.5 | A teal ring for the minimap, tabs you can read, and the Legacy window in glass.
 ## Author: everyday3d
 ## IconTexture: Interface\AddOns\GlassSkin\media\icon
 ## SavedVariables: GlassSkinDB, GlassSkinSeen

@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.1.5
+
+### New
+- The minimap gets a thin ring in your accent colour in place of the bronze one, with its own box in the options.
+- The Legacy window is in glass.
+
+### Changed
+- Tabs have a solid dark body and bright words, so they can be read over the game world.
+
+### Fixed
+- The leftover parchment in the mail windows is gone.
+- With Gabby installed, no empty panel is left on the screen where the chat typing box was.
+- No more tripping over text the game hides from addons while lightening the words in your windows.
+
 ## 0.1.4
 
 Fully restart the game after updating (this version adds a new file).

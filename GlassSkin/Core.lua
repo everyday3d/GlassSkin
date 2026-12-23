@@ -29,6 +29,7 @@ G.WINDOWS = {
     { key = "spells", name = "Spellbook and talents" },
     { key = "map", name = "World map frame" },
     { key = "chat", name = "Chat window" },
+    { key = "minimap", name = "Minimap: a thin teal ring instead of the bronze one" },
     { key = "dominos", name = "Dominos bars and menu" },
     { key = "npc", name = "NPC windows: vendor, trainer, bank, mail, auction, stable" },
     { key = "social", name = "Friends, guild, group finder, trade and inspect" },
@@ -383,11 +384,15 @@ local tabs = {}
 local function TabLook(tab)
     local sel = tab.IsEnabled and not tab:IsEnabled()
     local r, g, b = G.Accent()
-    if sel then tab.glassFill:SetColor(r, g, b, 0.24); tab.glassEdge:SetColor(r, g, b, 0.8)
-    elseif tab.glassHover then tab.glassFill:SetColor(1, 1, 1, 0.10); tab.glassEdge:SetColor(r, g, b, 0.6)
-    else tab.glassFill:SetColor(1, 1, 1, 0.05); tab.glassEdge:SetColor(1, 1, 1, 0.22) end
+    -- tabs often hang over the game world (the auction house, the bank), so they need a solid dark body to be readable
+    if sel then tab.glassFill:SetColor(r * 0.45, g * 0.45, b * 0.45, 0.97); tab.glassEdge:SetColor(r, g, b, 0.95)
+    elseif tab.glassHover then tab.glassFill:SetColor(0.20, 0.25, 0.32, 0.96); tab.glassEdge:SetColor(r, g, b, 0.8)
+    else tab.glassFill:SetColor(0.05, 0.07, 0.10, 0.94); tab.glassEdge:SetColor(1, 1, 1, 0.30) end
     local fs = tab.GetFontString and tab:GetFontString()
-    if fs then if sel then fs:SetTextColor(1, 1, 1) else fs:SetTextColor(0.78, 0.82, 0.88) end end
+    if fs then
+        if sel then fs:SetTextColor(1, 1, 1) else fs:SetTextColor(0.92, 0.95, 1) end
+        fs:SetShadowColor(0, 0, 0, 1); fs:SetShadowOffset(1, -1)
+    end
 end
 function G.RefreshTabs() for _, t in ipairs(tabs) do pcall(TabLook, t) end end
 

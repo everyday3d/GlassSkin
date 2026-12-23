@@ -449,7 +449,20 @@ G.Skin("chat", function()
         local edge = G.Slice(b, "Interface\\AddOns\\GlassSkin\\media\\edge", "OVERLAY", 6, 8)
         edge:SetColor(1, 1, 1, 0.45); edge:Place(2, 2, 2, 2)
     end
+    -- with Gabby carrying the chat, the typing box sits in Gabby's own field and does not fade with anything: our panel on it
+    -- would be left on the screen by itself, so it goes
+    local function Bare()
+        local box = _G.GabbyChat and _G.ChatFrame1EditBox
+        local p = box and box.glass
+        if not p then return end
+        for _, part in pairs(p) do
+            if type(part) == "table" then
+                if part.parts then part:SetShown(false) elseif part.Hide then part:Hide() end
+            end
+        end
+    end
     local function All()
+        pcall(Bare)
         for i = 1, _G.NUM_CHAT_WINDOWS or 10 do pcall(Chat, i) end
         for _, name in ipairs({ "ChatFrameMenuButton", "ChatFrameChannelButton", "QuickJoinToastButton" }) do pcall(Side, name) end
     end
@@ -553,7 +566,7 @@ do
     local REST = {
         npc = { "MerchantFrame", "ClassTrainerFrame", "BankFrame", "MailFrame", "OpenMailFrame", "AuctionHouseFrame", "AuctionFrame",
             "PetStableFrame", "StableFrame", "ItemTextFrame", "PetitionFrame", "GuildRegistrarFrame" },
-        social = { "SocialUIFrame", "FriendsFrame", "CommunitiesFrame", "GuildFrame", "PVEFrame", "LFGParentFrame", "TradeFrame", "InspectFrame", "RaidInfoFrame" },
+        social = { "SocialUIFrame", "FriendsFrame", "CommunitiesFrame", "GuildFrame", "PVEFrame", "LFGParentFrame", "TradeFrame", "InspectFrame", "RaidInfoFrame", "LegacySystemFrame" },
         menus = { "GameMenuFrame", "SettingsPanel", "MacroFrame", "LootFrame", "AddonList", "HelpFrame",
             "StaticPopup1", "StaticPopup2", "StaticPopup3", "StaticPopup4" },
     }
@@ -613,11 +626,23 @@ do
     local function Extra(key, name)
         return function(f)
             if key == "npc" then Paper(f, 0, (name == "OpenMailFrame" or name == "ItemTextFrame") and 40 or nil) end
+            -- the Legacy window: its brown leather ground goes, so the glass shows; the cards and the crown stay
+            if name == "LegacySystemFrame" then
+                G.Quiet(f.Bg)
+                Paper(f, 0, 500)
+            end
             if f.Header and f.Header.GetRegions then
                 for _, r in ipairs({ f.Header:GetRegions() }) do if r.GetObjectType and r:GetObjectType() == "Texture" then G.Quiet(r) end end
             end
             Buttons(f, 0)
-            if name == "MailFrame" then MailRows() end
+            if name == "MailFrame" then
+                MailRows()
+                -- the letter's parchment comes in two slices, and the right one is too thin for Paper to take
+                for _, n in ipairs({ "SendStationeryBackgroundLeft", "SendStationeryBackgroundRight" }) do if _G[n] then G.Gone(_G[n]) end end
+            end
+            if name == "OpenMailFrame" then
+                for _, n in ipairs({ "OpenStationeryBackgroundLeft", "OpenStationeryBackgroundRight" }) do if _G[n] then G.Gone(_G[n]) end end
+            end
             -- what you type in a letter is written for parchment too
             local body = name == "MailFrame" and (_G.SendMailBodyEditBox or (_G.MailEditBox and _G.MailEditBox.ScrollBox and _G.MailEditBox.ScrollBox.EditBox))
             if body and body.SetTextColor then body:SetTextColor(0.93, 0.95, 0.98) end
@@ -653,6 +678,86 @@ do
     end
 end
 
+--------------------------------------------------------------------------------
+-- The minimap: the game's bronze ring goes, and a thin ring in the accent colour takes its place. The buttons round the rim lose
+-- their bronze borders too. The map itself is the game's own round picture, so the ring is two flat discs laid behind it.
+--------------------------------------------------------------------------------
+G.Skin("minimap", function()
+    local mm = _G.Minimap
+    if not mm then return end
+    local MASK = "Interface\\CharacterFrame\\TempPortraitAlphaMask"
+    local function Disc(parent, level)
+        local f = CreateFrame("Frame", nil, parent)
+        -- behind the map itself: the lowest strata, so nothing of the map is covered
+        f:SetFrameStrata("BACKGROUND")
+        f:SetFrameLevel(level == 2 and 0 or 1)
+        f:SetPoint("CENTER", mm, "CENTER")
+        local t = f:CreateTexture(nil, "BACKGROUND")
+        t:SetAllPoints()
+        t:SetColorTexture(1, 1, 1, 1)
+        local m = f:CreateMaskTexture()
+        m:SetAllPoints(); m:SetTexture(MASK, "CLAMPTOBLACKADDITIVE", "CLAMPTOBLACKADDITIVE")
+        t:AddMaskTexture(m)
+        return f, t
+    end
+    local shadow, shadowTex = Disc(UIParent, 2)
+    shadowTex:SetColorTexture(0.03, 0.05, 0.09, 0.85)
+    local ring, ringTex = Disc(UIParent, 1)
+    local function Colour()
+        local r, g, b = G.Accent()
+        ringTex:SetColorTexture(r, g, b, 0.95)
+    end
+    Colour()
+    G.Paint(Colour)
+    local function Size()
+        local d = mm:GetWidth() or 140
+        ring:SetSize(d + 4, d + 4); shadow:SetSize(d + 9, d + 9)
+    end
+    Size()
+    -- the bronze pieces: named ones, and any big picture on the backdrop
+    local function Strip()
+        for _, n in ipairs({ "MinimapBorder", "MinimapBorderTop", "MinimapCompassTexture", "MiniMapTrackingBorder", "MinimapNorthTag" }) do
+            local t = _G[n]
+            if t and t.SetAlpha then G.Quiet(t) end
+        end
+        for _, parent in ipairs({ _G.MinimapBackdrop, _G.MinimapCluster, mm }) do
+            if parent and parent.GetRegions then
+                for _, r in ipairs({ parent:GetRegions() }) do
+                    if r.GetObjectType and r:GetObjectType() == "Texture" and not r.glassOwn then
+                        local ok, w, h = pcall(r.GetSize, r)
+                        -- the ring is a big square-ish picture; small ones (the north arrow, buttons) are handled by name
+                        if ok and (w or 0) >= 120 and (h or 0) >= 120 and (w or 0) <= 260 then G.Gone(r) end
+                    end
+                end
+            end
+        end
+        if mm.Border then G.Quiet(mm.Border) end
+        if mm.Compass then G.Quiet(mm.Compass) end
+        -- the little buttons' bronze rims: the textures called ...Border / ...Overlay on them
+        for _, n in ipairs({ "GameTimeFrame", "MiniMapTracking", "ExpansionLandingPageMinimapButton", "QueueStatusButton", "MiniMapMailFrame" }) do
+            local b = _G[n]
+            if b and b.GetRegions then
+                for _, r in ipairs({ b:GetRegions() }) do
+                    local atlas = r.GetAtlas and r:GetAtlas()
+                    local tex = r.GetTexture and r:GetTexture()
+                    local s = tostring(atlas or "") .. tostring(tex or "")
+                    if s:lower():find("border") or s:lower():find("trackingborder") then G.Quiet(r) end
+                end
+            end
+        end
+    end
+    local acc = 1
+    local watch = CreateFrame("Frame")
+    watch:SetScript("OnUpdate", function(_, dt)
+        acc = acc + dt
+        if acc < 1 then return end
+        acc = 0
+        if not G.On("minimap") then ring:Hide(); shadow:Hide(); return end
+        ring:Show(); shadow:Show()
+        Size()
+        pcall(Strip)
+    end)
+end)
 --------------------------------------------------------------------------------
 -- The leather panels inside the crafting window and the auction house. Their pages fill in (and change) as you click about,
 -- so they are gone over again while the window is open.
@@ -712,6 +817,8 @@ do
     end
     local function Codes(r)
         local text = r:GetText()
+        -- words the game hides from addons: leave them be
+        if issecretvalue and issecretvalue(text) then return end
         if type(text) ~= "string" then return end
         local new = text:gsub("|c[fF][fF](%x%x)(%x%x)(%x%x)", function(a, b, c)
             if Dark(tonumber(a, 16) / 255, tonumber(b, 16) / 255, tonumber(c, 16) / 255) then return "|cffedf2ff" end

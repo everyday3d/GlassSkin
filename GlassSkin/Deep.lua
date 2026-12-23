@@ -51,9 +51,16 @@ local function PillLook(tab)
     local sel = false
     for _, t in ipairs(tab.glassActives or {}) do if t:IsShown() then sel = true end end
     local r, g, b = G.Accent()
-    if sel then tab.glassFill:SetColor(r, g, b, 0.24); tab.glassEdge:SetColor(r, g, b, 0.8)
-    elseif tab.glassHover then tab.glassFill:SetColor(1, 1, 1, 0.10); tab.glassEdge:SetColor(r, g, b, 0.6)
-    else tab.glassFill:SetColor(1, 1, 1, 0.05); tab.glassEdge:SetColor(1, 1, 1, 0.22) end
+    -- these hang over the game world, so they get a solid dark body and bright, shadowed words
+    if sel then tab.glassFill:SetColor(r * 0.45, g * 0.45, b * 0.45, 0.97); tab.glassEdge:SetColor(r, g, b, 0.95)
+    elseif tab.glassHover then tab.glassFill:SetColor(0.20, 0.25, 0.32, 0.96); tab.glassEdge:SetColor(r, g, b, 0.8)
+    else tab.glassFill:SetColor(0.05, 0.07, 0.10, 0.94); tab.glassEdge:SetColor(1, 1, 1, 0.30) end
+    local fs = tab.GetFontString and tab:GetFontString()
+    if fs then
+        if fs.SetAlpha then fs:SetAlpha(1) end
+        if sel then fs:SetTextColor(1, 1, 1) else fs:SetTextColor(0.95, 0.97, 1) end
+        fs:SetShadowColor(0, 0, 0, 1); fs:SetShadowOffset(1, -1)
+    end
 end
 local function Pill(tab)
     if not tab or tab.glassFill then return end
