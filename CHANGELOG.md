@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.10
+
+### Fixed
+- The flight map now really wears the glass: its frame, title bar and close button.
+
 ## 0.1.9
 
 ### New

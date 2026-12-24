@@ -1,6 +1,9 @@
 -- What's new, shown in the What's new window. Made from CHANGELOG.md by tools\make_whatsnew.ps1: do not edit by hand.
 local ADDON, ns = ...
 ns.NewsData = {
+    { version = "0.1.10", changes = {
+        "The flight map now really wears the glass: its frame, title bar and close button.",
+    } },
     { version = "0.1.9", changes = {
         "The flight map is in glass: its frame, title bar and close button. The map itself is left as it is.",
     } },
@@ -30,9 +33,5 @@ ns.NewsData = {
     } },
     { version = "0.1.3", changes = {
         "FIXED: a thin strip of brown parchment no longer stays on the side of opened letters and books.",
-    } },
-    { version = "0.1.2", changes = {
-        "Fully restart the game after updating (this version adds a new file).",
-        "After an update, what changed is shown in chat, once.",
     } },
 }
