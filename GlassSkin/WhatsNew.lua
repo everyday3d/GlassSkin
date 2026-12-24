@@ -1,12 +1,16 @@
 -- What's new, shown in the What's new window. Made from CHANGELOG.md by tools\make_whatsnew.ps1: do not edit by hand.
 local ADDON, ns = ...
 ns.NewsData = {
+    { version = "0.1.8", changes = {
+        "The minimap ring no longer turns into a solid circle on a small or scaled map.",
+        "No more reading text the game keeps hidden while skinning windows.",
+    } },
     { version = "0.1.7", changes = {
-        "The zone name and clock above the map are in glass.",
+        "The zone name and clock above the minimap are on a glass plate, in place of the gold-edged box.",
     } },
     { version = "0.1.6", changes = {
-        "Your buffs and debuffs are in glass too. Debuffs keep their coloured edge.",
-        "The game menu and other windows open in glass straight away.",
+        "The buffs and debuffs at the top of the screen are in glass. Debuffs keep their coloured edge.",
+        "The game menu and other windows no longer show their old look for a moment before the glass goes on.",
     } },
     { version = "0.1.5", changes = {
         "The minimap gets a thin ring in your accent colour in place of the bronze one, with its own box in the options.",
@@ -31,13 +35,5 @@ ns.NewsData = {
     { version = "0.1.1", changes = {
         "Quests ready to hand in have green names in the quest log, gray ones too. This works with the quest log skin on or off.",
         "Black text on gray when handing in some quests.",
-    } },
-    { version = "0.1.0", changes = {
-        "Frosted glass for the character sheet, bags, spellbook, Action Book, professions and crafting.",
-        "Glass for the map, quest log, Place Story, quest window and NPC chat window.",
-        "Glass for vendors, class and profession trainers, the mailbox and the auction house.",
-        "Glass for tooltips, chat panel and tabs, the Friends window and the game menu.",
-        "With Dominos: action bars, menu buttons and XP bar.",
-        "/glass opens the settings, where each group of windows has its own on/off box.",
     } },
 }

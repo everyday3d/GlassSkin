@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.8
+
+### Fixed
+- The minimap ring no longer turns into a solid circle on a small or scaled map.
+- No more reading text the game keeps hidden while skinning windows.
+
 ## 0.1.7
 
 ### New
