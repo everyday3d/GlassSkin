@@ -1,6 +1,9 @@
 -- What's new, shown in the What's new window. Made from CHANGELOG.md by tools\make_whatsnew.ps1: do not edit by hand.
 local ADDON, ns = ...
 ns.NewsData = {
+    { version = "0.1.9", changes = {
+        "The flight map is in glass: its frame, title bar and close button. The map itself is left as it is.",
+    } },
     { version = "0.1.8", changes = {
         "The minimap ring no longer turns into a solid circle on a small or scaled map.",
         "No more reading text the game keeps hidden while skinning windows.",
@@ -31,9 +34,5 @@ ns.NewsData = {
     { version = "0.1.2", changes = {
         "Fully restart the game after updating (this version adds a new file).",
         "After an update, what changed is shown in chat, once.",
-    } },
-    { version = "0.1.1", changes = {
-        "Quests ready to hand in have green names in the quest log, gray ones too. This works with the quest log skin on or off.",
-        "Black text on gray when handing in some quests.",
     } },
 }

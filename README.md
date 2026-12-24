@@ -7,7 +7,7 @@ Frosted glass for the game's windows, in WoW Forever.
 ## Supported
 
 - **Your character:** character sheet, bags, spellbook, Action Book, professions and crafting
-- **Questing:** map, quest log, Place Story, quest window, NPC chat window
+- **Questing:** map, quest log, Place Story, quest window, NPC chat window, flight map
 - **At NPCs:** vendor, class trainer, profession trainer, mailbox, auction house
 - **Around the screen:** tooltips, chat panel and tabs, Friends window, game menu
 - **With Dominos:** action bars, menu buttons, XP bar

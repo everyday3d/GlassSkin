@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.9
+
+### New
+- The flight map is in glass: its frame, title bar and close button. The map itself is left as it is.
+
 ## 0.1.8
 
 ### Fixed
