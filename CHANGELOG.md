@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.11
+
+### New
+- Leatrix Plus windows are in glass: their background and close button.
+- A Boxer Glass skin for Polestar, picked once. Change it any time in Polestar's settings.
+
 ## 0.1.10
 
 ### Fixed

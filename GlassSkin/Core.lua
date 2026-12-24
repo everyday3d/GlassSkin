@@ -36,7 +36,7 @@ G.WINDOWS = {
     { key = "social", name = "Friends, guild, group finder, trade and inspect" },
     { key = "menus", name = "Game menu, options, macros, loot and popups" },
     { key = "crafting", name = "Profession windows" },
-    { key = "addons", name = "Other addons' windows (Place Story, Action Book)" },
+    { key = "addons", name = "Other addons' windows (Place Story, Action Book, Leatrix Plus, Polestar)" },
 }
 
 function G.Print(msg)

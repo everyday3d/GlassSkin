@@ -1,6 +1,10 @@
 -- What's new, shown in the What's new window. Made from CHANGELOG.md by tools\make_whatsnew.ps1: do not edit by hand.
 local ADDON, ns = ...
 ns.NewsData = {
+    { version = "0.1.11", changes = {
+        "Leatrix Plus windows are in glass: their background and close button.",
+        "A Boxer Glass skin for Polestar, picked once. Change it any time in Polestar's settings.",
+    } },
     { version = "0.1.10", changes = {
         "The flight map now really wears the glass: its frame, title bar and close button.",
     } },
@@ -30,8 +34,5 @@ ns.NewsData = {
         "Fully restart the game after updating (this version adds a new file).",
         "One What's new window for all of my addons. After an update it opens by itself and lists every addon you have installed, each with its logo. Open it any time with /glass new.",
         "A shout out to the guild Leave it to Cleaver.",
-    } },
-    { version = "0.1.3", changes = {
-        "FIXED: a thin strip of brown parchment no longer stays on the side of opened letters and books.",
     } },
 }
