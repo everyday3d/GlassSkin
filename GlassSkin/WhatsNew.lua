@@ -1,6 +1,10 @@
 -- What's new, shown in the What's new window. Made from CHANGELOG.md by tools\make_whatsnew.ps1: do not edit by hand.
 local ADDON, ns = ...
 ns.NewsData = {
+    { version = "0.2.0", changes = {
+        "The options page has a new look: a title band, a switch for each setting and teal buttons.",
+        "Fully quit and restart the game after updating (there is a new file).",
+    } },
     { version = "0.1.11", changes = {
         "Leatrix Plus windows are in glass: their background and close button.",
         "A Boxer Glass skin for Polestar, picked once. Change it any time in Polestar's settings.",
@@ -29,10 +33,5 @@ ns.NewsData = {
         "The leftover parchment in the mail windows is gone.",
         "With Gabby installed, no empty panel is left on the screen where the chat typing box was.",
         "No more tripping over text the game hides from addons while lightening the words in your windows.",
-    } },
-    { version = "0.1.4", changes = {
-        "Fully restart the game after updating (this version adds a new file).",
-        "One What's new window for all of my addons. After an update it opens by itself and lists every addon you have installed, each with its logo. Open it any time with /glass new.",
-        "A shout out to the guild Leave it to Cleaver.",
     } },
 }
