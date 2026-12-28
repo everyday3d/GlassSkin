@@ -27,3 +27,9 @@ Copy the `GlassSkin` folder into `Interface\AddOns`.
 ## Want the whole package?
 
 [Forever Lazy](https://www.curseforge.com/wow/addons/forever-lazy) has quest tracking, arrows, maps and more.
+
+## Get BoxerUI
+
+[![BoxerUI: the all-in-one UI](https://raw.githubusercontent.com/everyday3d/BoxerUI/main/art/header.png)](https://www.curseforge.com/wow/addons/boxerui)
+
+**[BoxerUI](https://www.curseforge.com/wow/addons/boxerui)** is our all-in-one UI: one download, one glass look, one very good boxer.
