@@ -1,6 +1,9 @@
 -- What's new, shown in the What's new window. Made from CHANGELOG.md by tools\make_whatsnew.ps1: do not edit by hand.
 local ADDON, ns = ...
 ns.NewsData = {
+    { version = "0.2.1", changes = {
+        "Rounder corners on windows, buttons and panels, and switches where there were still tick boxes.",
+    } },
     { version = "0.2.0", changes = {
         "The options page has a new look: a title band, a switch for each setting and teal buttons.",
         "Fully quit and restart the game after updating (there is a new file).",
@@ -25,13 +28,5 @@ ns.NewsData = {
     { version = "0.1.6", changes = {
         "The buffs and debuffs at the top of the screen are in glass. Debuffs keep their coloured edge.",
         "The game menu and other windows no longer show their old look for a moment before the glass goes on.",
-    } },
-    { version = "0.1.5", changes = {
-        "The minimap gets a thin ring in your accent colour in place of the bronze one, with its own box in the options.",
-        "The Legacy window is in glass.",
-        "Tabs have a solid dark body and bright words, so they can be read over the game world.",
-        "The leftover parchment in the mail windows is gone.",
-        "With Gabby installed, no empty panel is left on the screen where the chat typing box was.",
-        "No more tripping over text the game hides from addons while lightening the words in your windows.",
     } },
 }
