@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.2
+
+### Fixed
+- The tabs on the side of the social window have a background.
+
 ## 0.2.1
 
 ### Changed
